@@ -18,7 +18,7 @@ const FAMILY_CONFIG = {
     telegram: {
       enabled: true,
       botToken: "9232590217:AAECImU6-VsKX1_5ApncdI10agCUpNilP_g", // Получить у @BotFather
-      chatId: "-5526116065"      // ID группы или лички (через @userinfobot)
+      chatId: "-1005686316674"      // ID группы или лички (через @userinfobot)
     },
     discord: {
       enabled: false,
