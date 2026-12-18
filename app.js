@@ -81,15 +81,20 @@ document.addEventListener("DOMContentLoaded", () => {
         `📝 <b>О себе:</b> ${data.aboutPlayer}`;
 
       const tgHost = tg.proxyUrl || ("https://" + "api." + "telegram.org");
+      const tgPayload = {
+        chat_id: tg.chatId,
+        text: text,
+        parse_mode: "HTML"
+      };
+      if (tg.topicId) {
+        tgPayload.message_thread_id = Number(tg.topicId);
+      }
+
       requests.push(
         fetch(`${tgHost}/bot${tg.botToken}/sendMessage`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            chat_id: tg.chatId,
-            text: text,
-            parse_mode: "HTML"
-          })
+          body: JSON.stringify(tgPayload)
         })
       );
     }
