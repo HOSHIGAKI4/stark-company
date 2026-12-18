@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STARK COMPANY — Семья Amazing RP</title>
+  <style>
+    :root {
+      --bg: #0b0d12; --card: #131722; --card-hover: #191f2e; --border: #232a3b;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #f59e0b; --accent-hover: #d97706;
+      --leader: #ef4444; --deputy: #f59e0b; --officer: #3b82f6; --member: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    header { position: sticky; top: 0; z-index: 100; background: rgba(11,13,18,0.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 68px; }
+    .logo { font-weight: 800; font-size: 1.25rem; letter-spacing: 1px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent); }
+
+    .hero { padding: 80px 0 60px; text-align: center; background: radial-gradient(circle at top, rgba(245,158,11,0.12), transparent 60%); }
+    .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(245,158,11,0.15); color: var(--accent); font-size: 0.85rem; font-weight: 600; margin-bottom: 16px; border: 1px solid rgba(245,158,11,0.3); }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; letter-spacing: 1.5px; margin-bottom: 14px; }
+    .hero p { color: var(--muted); max-width: 650px; margin: 0 auto 28px; font-size: 1.1rem; }
+    .btn { display: inline-block; background: var(--accent); color: #0b0d12; font-weight: 700; padding: 14px 28px; border-radius: 8px; text-decoration: none; border: none; cursor: pointer; font-size: 1rem; transition: background 0.2s; }
+    .btn:hover { background: var(--accent-hover); }
+
+    section { padding: 56px 0; }
+    .section-title { font-size: 1.75rem; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+    .section-title::before { content: ""; width: 4px; height: 24px; background: var(--accent); border-radius: 2px; }
+
+    .about-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .info-item { margin-bottom: 14px; }
+    .info-label { color: var(--muted); font-size: 0.85rem; display: block; }
+    .info-value { font-weight: 600; font-size: 1.05rem; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .social-btn { padding: 8px 14px; background: var(--bg); border: 1px solid var(--border); color: var(--text); text-decoration: none; border-radius: 6px; font-size: 0.9rem; }
+    .social-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .roster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .member-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; display: flex; justify-content: space-between; align-items: center; }
+    .member-card:hover { background: var(--card-hover); }
+    .member-nick { font-weight: 700; font-size: 1.05rem; }
+    .member-role { color: var(--muted); font-size: 0.85rem; }
+    .rank-badge { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; text-transform: uppercase; }
+    .tag-leader { background: rgba(239,68,68,0.15); color: var(--leader); }
+    .tag-deputy { background: rgba(245,158,11,0.15); color: var(--deputy); }
+    .tag-officer { background: rgba(59,130,246,0.15); color: var(--officer); }
+    .tag-member { background: rgba(16,185,129,0.15); color: var(--member); }
+
+    .rules-list { list-style: none; display: grid; gap: 12px; }
+    .rules-list li { background: var(--card); border: 1px solid var(--border); padding: 16px 20px; border-radius: 10px; display: flex; gap: 14px; }
+    .rule-num { color: var(--accent); font-weight: 800; min-width: 24px; }
+
+    .form-box { max-width: 650px; margin: 0 auto; }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; margin-bottom: 6px; font-size: 0.9rem; color: var(--muted); }
+    input, textarea { width: 100%; padding: 12px 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 1rem; font-family: inherit; }
+    input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .status-msg { margin-top: 14px; padding: 12px; border-radius: 8px; display: none; font-size: 0.95rem; text-align: center; }
+    .status-success { display: block; background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid #059669; }
+    .status-error { display: block; background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid #dc2626; }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.9rem; }
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="logo">STARK <span>COMPANY</span></div>
+      <nav class="nav-links">
+        <a href="#about">О семье</a>
+        <a href="#roster">Состав</a>
+        <a href="#rules">Правила</a>
+        <a href="#apply">Вступить</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge" id="serverBadge">Amazing Online</div>
+        <h1 id="familyTitle">STARK COMPANY</h1>
+        <p id="familyTagline">Влияние. Дисциплина. Капитал.</p>
+        <a href="#apply" class="btn">Подать заявку в семью</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">О нас и контакты</h2>
+        <div class="about-grid">
+          <div class="card">
+            <h3 style="margin-bottom: 10px;">Наши цели</h3>
+            <p id="aboutText" style="color: var(--muted);"></p>
+          </div>
+          <div class="card">
+            <div class="info-item">
+              <span class="info-label">Прайм-тайм (время игры)</span>
+              <span class="info-value" id="primeTime"></span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Связь с нами</span>
+              <div class="social-links" id="socialLinks"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roster">
+      <div class="container">
+        <h2 class="section-title">Состав семьи</h2>
+        <div class="roster-grid" id="rosterGrid"></div>
+      </div>
+    </section>
+
+    <section id="rules">
+      <div class="container">
+        <h2 class="section-title">Правила семьи</h2>
+        <ul class="rules-list" id="rulesList"></ul>
+      </div>
+    </section>
+
+    <section id="apply">
+      <div class="container">
+        <h2 class="section-title" style="justify-content: center;">Заявка на вступление</h2>
+        <div class="card form-box">
+          <form id="applyForm">
+            <div class="form-group">
+              <label>Ваш игровой никнейм (Name_Surname)</label>
+              <input type="text" id="nick" placeholder="Например: Ivan_Ivanov" required />
+            </div>
+            <div class="form-group">
+              <label>Игровой уровень (LVL) и возраст в реальности</label>
+              <input type="text" id="lvlAge" placeholder="Например: 18 LVL, 17 лет" required />
+            </div>
+            <div class="form-group">
+              <label>Ваш Discord или Telegram для связи</label>
+              <input type="text" id="contact" placeholder="Например: @username или user#0000" required />
+            </div>
+            <div class="form-group">
+              <label>Средний онлайн в день и чем хотите заниматься в семье</label>
+              <textarea id="aboutPlayer" rows="3" placeholder="Онлайн 4-5 часов, опыт стрельбы / фарм контрактов..." required></textarea>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;" id="submitBtn">Отправить анкету</button>
+            <div id="statusMsg" class="status-msg"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> STARK COMPANY • Неофициальный сайт семьи проекта Amazing Online
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
