@@ -16,8 +16,8 @@ const FAMILY_CONFIG = {
       enabled: true,
       proxyUrl: "https://" + "tg-proxy.terrriki." + "workers.dev",
       botToken: "9232590217:AAECImU6-VsKX1_5ApncdI10agCUpNilP_g",
-      chatId: "-1005686316674"
-
+      chatId: "-1005686316674",
+      topicId: 5
     },
     discord: {
       enabled: false,
@@ -38,5 +38,6 @@ const FAMILY_CONFIG = {
     { nick: "Anatoly_Kornilov", role: "Заместитель (4)", rank: "Заместитель", tag: "deputy" },
     { nick: "Sergei_Voronov", role: "Заместитель (4)", rank: "Заместитель", tag: "deputy" },
     { nick: "Vladislav_Merzov", role: "Заместитель (4)", rank: "Заместитель", tag: "deputy" },
+    { nick: "Ivan_Rublev", role: "Заместитель (4)", rank: "Заместитель", tag: "deputy" }
   ]
 };
