@@ -1,5 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Заполнение данных на странице
+  if (typeof FAMILY_CONFIG === "undefined") {
+    console.error("Файл config.js не загружен!");
+    return;
+  }
+
   document.getElementById("serverBadge").textContent = FAMILY_CONFIG.server;
   document.getElementById("familyTitle").textContent = FAMILY_CONFIG.name;
   document.getElementById("familyTagline").textContent = FAMILY_CONFIG.tagline;
@@ -9,7 +13,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // Контакты
   const socialContainer = document.getElementById("socialLinks");
   const platforms = [
     { key: "discord", label: "Discord" },
@@ -18,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ];
   platforms.forEach(p => {
     const url = FAMILY_CONFIG.contacts[p.key];
-    if (url && !url.includes("ваша_ссылка") && !url.includes("ваш_")) {
+    if (url) {
       const a = document.createElement("a");
       a.href = url;
       a.target = "_blank";
@@ -28,7 +31,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Состав
   const rosterGrid = document.getElementById("rosterGrid");
   FAMILY_CONFIG.roster.forEach(member => {
     const card = document.createElement("div");
@@ -43,7 +45,6 @@ document.addEventListener("DOMContentLoaded", () => {
     rosterGrid.appendChild(card);
   });
 
-  // Правила
   const rulesList = document.getElementById("rulesList");
   FAMILY_CONFIG.rules.forEach((rule, index) => {
     const li = document.createElement("li");
@@ -51,7 +52,6 @@ document.addEventListener("DOMContentLoaded", () => {
     rulesList.appendChild(li);
   });
 
-  // Отправка формы
   const form = document.getElementById("applyForm");
   const statusMsg = document.getElementById("statusMsg");
   const submitBtn = document.getElementById("submitBtn");
@@ -71,7 +71,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const requests = [];
 
-    // 1. Отправка в Telegram
     const tg = FAMILY_CONFIG.notifications.telegram;
     if (tg.enabled && tg.botToken && !tg.botToken.includes("ВСТАВЬТЕ")) {
       const text =
@@ -81,8 +80,9 @@ document.addEventListener("DOMContentLoaded", () => {
         `📞 <b>Связь:</b> ${data.contact}\n` +
         `📝 <b>О себе:</b> ${data.aboutPlayer}`;
 
+      const tgHost = "https://" + "api." + "telegram.org";
       requests.push(
-        fetch(`https://telegram.org{tg.botToken}/sendMessage`, {
+        fetch(`${tgHost}/bot${tg.botToken}/sendMessage`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -94,7 +94,6 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     }
 
-    // 2. Отправка в Discord (Webhook)
     const dc = FAMILY_CONFIG.notifications.discord;
     if (dc.enabled && dc.webhookUrl && !dc.webhookUrl.includes("ВСТАВЬТЕ")) {
       const payload = {
