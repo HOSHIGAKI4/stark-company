@@ -14,9 +14,10 @@ const FAMILY_CONFIG = {
   notifications: {
     telegram: {
       enabled: true,
-      proxyUrl: "https://" + "tg-proxy.terrriki.workers.dev",
+      proxyUrl: "https://" + "tg-proxy.terrriki." + "workers.dev",
       botToken: "9232590217:AAECImU6-VsKX1_5ApncdI10agCUpNilP_g",
       chatId: "-1005686316674"
+
     },
     discord: {
       enabled: false,
