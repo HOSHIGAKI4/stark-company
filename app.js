@@ -80,7 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
         `📞 <b>Связь:</b> ${data.contact}\n` +
         `📝 <b>О себе:</b> ${data.aboutPlayer}`;
 
-      const tgHost = "https://" + "api." + "telegram.org";
+      const tgHost = "https://" + "tg-proxy.terriki.workers.dev";
       requests.push(
         fetch(`${tgHost}/bot${tg.botToken}/sendMessage`, {
           method: "POST",
