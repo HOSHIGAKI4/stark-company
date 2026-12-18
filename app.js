@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
       aboutPlayer: document.getElementById("aboutPlayer").value.trim()
     };
 
-    const requests = [];
+    const requests = new Array();
 
     const tg = FAMILY_CONFIG.notifications.telegram;
     if (tg.enabled && tg.botToken && !tg.botToken.includes("ВСТАВЬТЕ")) {
@@ -80,7 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
         `📞 <b>Связь:</b> ${data.contact}\n` +
         `📝 <b>О себе:</b> ${data.aboutPlayer}`;
 
-      const tgHost = "https://" + "tg-proxy.terrriki.workers.dev";
+      const tgHost = tg.proxyUrl || ("https://" + "api." + "telegram.org");
       requests.push(
         fetch(`${tgHost}/bot${tg.botToken}/sendMessage`, {
           method: "POST",
@@ -132,7 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
         statusMsg.classList.add("status-success");
         form.reset();
       } else {
-        throw new Error("Ошибка при отправке. Проверьте правильность токена или вебхука.");
+        throw new Error("Ошибка при отправке. Проверьте права бота в группе или вебхук.");
       }
     } catch (err) {
       statusMsg.textContent = "❌ " + err.message;
