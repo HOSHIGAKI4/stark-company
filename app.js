@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
       aboutPlayer: document.getElementById("aboutPlayer").value.trim()
     };
 
-    const requests = new Array();
+    const requests = [];
 
     const tg = FAMILY_CONFIG.notifications.telegram;
     if (tg.enabled && tg.botToken && !tg.botToken.includes("ВСТАВЬТЕ")) {
