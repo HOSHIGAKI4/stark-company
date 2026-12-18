@@ -17,11 +17,11 @@ const FAMILY_CONFIG = {
   notifications: {
     telegram: {
       enabled: true,
-      botToken: "ВСТАВЬТЕ_ТОКЕН_БОТА", // Получить у @BotFather
-      chatId: "ВСТАВЬТЕ_ID_ЧАТА"      // ID группы или лички (через @userinfobot)
+      botToken: "9232590217:AAECImU6-VsKX1_5ApncdI10agCUpNilP_g", // Получить у @BotFather
+      chatId: "-5526116065"      // ID группы или лички (через @userinfobot)
     },
     discord: {
-      enabled: true,
+      enabled: false,
       webhookUrl: "ВСТАВЬТЕ_ССЫЛКУ_НА_WEBHOOK" // Настройки канала -> Интеграции -> Вебхуки
     }
   },
